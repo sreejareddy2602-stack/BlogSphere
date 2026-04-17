@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — BlogSphere</title>
+<link rel="stylesheet" href="style.css" />
+<script src="script.js"></script>
+</head>
+<body>
+ 
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">B</div>
+    <span class="logo-text">BlogSphere</span>
+  </a>
+  <div class="nav-right">
+    <a class="btn-home" href="index.html">🏠 Home</a>
+    <a class="btn-signin" href="login.html">Sign In</a>
+  </div>
+</nav>
+ 
+<div class="auth-page">
+  <div class="auth-card">
+    <a class="logo" href="index.html" style="justify-content:center;margin-bottom:1.5rem">
+      <div class="logo-icon">B</div>
+      <span class="logo-text">BlogSphere</span>
+    </a>
+    <h2>Create Account</h2>
+    <p class="sub">Join BlogSphere and start sharing your stories</p>
+    <div class="err-msg" id="signupErr"></div>
+    <div class="suc-msg" id="signupSuc"></div>
+    <form id="signupForm">
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:5px">Full Name</label>
+        <input type="text" id="fullName" placeholder="Jane Doe" required
+          style="width:100%;padding:11px 14px;border:1.5px solid #ede5dc;border-radius:8px;font-size:.95rem;color:#2d2416;background:#fff;outline:none" />
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:5px">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required
+          style="width:100%;padding:11px 14px;border:1.5px solid #ede5dc;border-radius:8px;font-size:.95rem;color:#2d2416;background:#fff;outline:none" />
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:5px">Password</label>
+        <input type="password" id="password" placeholder="Minimum 6 characters" required
+          style="width:100%;padding:11px 14px;border:1.5px solid #ede5dc;border-radius:8px;font-size:.95rem;color:#2d2416;background:#fff;outline:none" />
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:5px">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Repeat your password" required
+          style="width:100%;padding:11px 14px;border:1.5px solid #ede5dc;border-radius:8px;font-size:.95rem;color:#2d2416;background:#fff;outline:none" />
+      </div>
+      <button type="submit" id="signupBtn"
+        style="width:100%;padding:13px;background:#e8481a;color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:4px">
+        Create Account
+      </button>
+    </form>
+    <p class="form-hint">Already have an account? <a href="login.html">Sign In</a></p>
+  </div>
+</div>
+ 
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

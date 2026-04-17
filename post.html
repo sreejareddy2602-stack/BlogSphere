@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Post — BlogSphere</title>
+ <link rel="stylesheet" href="style.css" />
+<script src="script.js"></script>
+</head>
+<body>
+ 
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">B</div>
+    <span class="logo-text">BlogSphere</span>
+  </a>
+  <div class="nav-right">
+    <a class="btn-home" href="index.html">🏠 Home</a>
+    <a class="btn-signin" id="signinLink" href="login.html">Signin</a>
+    <div class="user-pill" id="userPill">
+      <div class="user-av" id="userAv"></div>
+      <span id="userNameNav" style="font-size:.85rem;font-weight:600"></span>
+      <span style="font-size:.75rem;color:var(--muted)">▾</span>
+    </div>
+  </div>
+</nav>
+ 
+<div class="post-page">
+ 
+  <div id="loadingState" style="text-align:center;padding:5rem;color:var(--muted)">
+    ⏳ Loading post...
+  </div>
+ 
+  <div id="postDetail" style="display:none">
+    <a class="back-btn" href="index.html">← Back to Blogs</a>
+    <span class="post-cat-tag" id="postCat"></span>
+    <h1 class="post-title" id="postTitle"></h1>
+    <div class="post-meta">
+      <div class="avatar" id="postAvatar"></div>
+      <div>
+        <div class="meta-author" id="postAuthor"></div>
+        <div class="meta-date" id="postDate"></div>
+      </div>
+    </div>
+    <img class="post-cover" id="postImg" src="" alt=""
+         onerror="this.style.display='none'" />
+    <div class="post-body" id="postBody"></div>
+ 
+    <!-- Like button on post detail -->
+    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1.5px solid var(--border);display:flex;align-items:center;gap:12px">
+      <button class="like-btn" id="detailLikeBtn" onclick="likePostDetail()">
+        ❤️ Like &nbsp;<span id="detailLikeCount">0</span>
+      </button>
+      <span style="font-size:.85rem;color:var(--muted)">Show your appreciation!</span>
+    </div>
+  </div>
+ 
+  <div id="errorState" style="display:none;text-align:center;padding:5rem;color:var(--muted)">
+    <div style="font-size:3rem;margin-bottom:1rem">😕</div>
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:.5rem">Post not found</h3>
+    <a href="index.html" style="color:var(--orange);font-weight:600;text-decoration:none">← Go back home</a>
+  </div>
+ 
+</div>
+ 
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

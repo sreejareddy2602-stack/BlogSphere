@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlogSphere — Blogs That Inform & Inspire</title>
+ <link rel="stylesheet" href="style.css" />
+<script src="script.js"></script>
+</head>
+<body>
+ 
+<nav>
+  <a class="logo" href="index.html">
+    <div class="logo-icon">B</div>
+    <span class="logo-text">BlogSphere</span>
+  </a>
+  <div class="nav-right">
+    <a class="btn-home" href="index.html">🏠 Home</a>
+    <a class="btn-signin" id="signinLink" href="login.html">Signin</a>
+    <div class="user-pill" id="userPill">
+      <div class="user-av" id="userAv"></div>
+      <span id="userNameNav"></span>
+      <span style="font-size:.75rem;color:var(--muted)">▾</span>
+    </div>
+  </div>
+</nav>
+ 
+<section class="hero">
+  <h1>📰 Blogs That Inform &amp; Inspire</h1>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search Blogs eg.#travel ,#tech" oninput="filterBlogs()" />
+    <button class="search-btn">🔍</button>
+  </div>
+</section>
+ 
+<div class="categories">
+  <button class="cat-pill active" onclick="filterCat('All',this)">🌐 All</button>
+  <button class="cat-pill" onclick="filterCat('Travel',this)">✈️ Travel</button>
+  <button class="cat-pill" onclick="filterCat('Food',this)">🍔 Food</button>
+  <button class="cat-pill" onclick="filterCat('Technology',this)">🖥️ Technology</button>
+  <button class="cat-pill" onclick="filterCat('Health',this)">🏥 Health</button>
+  <button class="cat-pill" onclick="filterCat('Finance',this)">💰 Finance</button>
+  <button class="cat-pill" onclick="filterCat('Fitness',this)">👕 Fitness</button>
+  <button class="cat-pill" onclick="filterCat('Fashion',this)">👗 Fashion</button>
+  <button class="cat-pill" onclick="filterCat('Lifestyle',this)">🏡 Lifestyle</button>
+  <button class="cat-pill" onclick="filterCat('Education',this)">📚 Education</button>
+  <button class="cat-pill" onclick="filterCat('Business',this)">✅ Business</button>
+  <button class="cat-pill" onclick="filterCat('Gaming',this)">🎮 Gaming</button>
+  <button class="cat-pill" onclick="filterCat('Photography',this)">📷 Photography</button>
+  <button class="cat-pill" onclick="filterCat('Selfcare',this)">🌸 Selfcare</button>
+</div>
+ 
+<div class="container">
+  <div id="blogs">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">📝</div>
+      <h3>No blogs yet</h3>
+      <p>Be the first to write a blog! Click the ✏️ button below to get started.</p>
+    </div>
+  </div>
+</div>
+ 
+<button class="fab" onclick="openCreateModal()" title="Write a Blog">✏️</button>
+ 
+<div class="modal-overlay" id="createOverlay">
+  <div class="create-modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>✍️ Write a New Blog</h2>
+    <div class="err-msg" id="createErr"></div>
+    <div style="margin-bottom:14px">
+      <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:5px">Title</label>
+      <input type="text" id="postTitle" placeholder="Give your blog a great title…"
+        style="width:100%;padding:11px 14px;border:1.5px solid #ede5dc;border-radius:8px;font-size:.95rem;color:#2d2416;background:#fff;outline:none" />
+    </div>
+    <div style="margin-bottom:14px">
+      <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:5px">Category</label>
+      <select id="postCat"
+        style="width:100%;padding:11px 14px;border:1.5px solid #ede5dc;border-radius:8px;font-size:.95rem;color:#2d2416;background:#fff;outline:none">
+        <option value="">Select category</option>
+        <option>Travel</option><option>Food</option><option>Technology</option>
+        <option>Health</option><option>Finance</option><option>Fitness</option>
+        <option>Fashion</option><option>Lifestyle</option><option>Education</option>
+        <option>Business</option><option>Gaming</option><option>Photography</option>
+        <option>Selfcare</option><option>Music</option>
+      </select>
+    </div>
+    <div style="margin-bottom:14px">
+      <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:5px">Cover Image URL <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+      <input type="url" id="postImg" placeholder="https://…"
+        style="width:100%;padding:11px 14px;border:1.5px solid #ede5dc;border-radius:8px;font-size:.95rem;color:#2d2416;background:#fff;outline:none" />
+    </div>
+    <div style="margin-bottom:14px">
+      <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:5px">Content</label>
+      <textarea id="postContent" placeholder="Start writing your story…"
+        style="width:100%;padding:11px 14px;border:1.5px solid #ede5dc;border-radius:8px;font-size:.95rem;color:#2d2416;background:#fff;outline:none;resize:vertical;min-height:130px"></textarea>
+    </div>
+    <button onclick="publishPost()"
+      style="width:100%;padding:13px;background:#e8481a;color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer">
+      🚀 Publish
+    </button>
+  </div>
+</div>
+ 
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
